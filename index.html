@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>To Mays — A Valentine from Amin</title>
+
+<!-- Elegant fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --deep-purple: #361036;
+    --royal-purple: #5a0f5b;
+    --wine-red: #8b0a2b;
+    --rose-gold: #d8a86a;
+    --cream: #fbf1e6;
+  }
+  html,body{height:100%;margin:0;background:
+    radial-gradient(900px 500px at 10% 10%, rgba(255,200,220,0.06), transparent 8%),
+    linear-gradient(180deg,var(--deep-purple) 0%, #23021a 50%, #13000f 100%);
+    color:var(--cream);font-family:"Playfair Display",serif; -webkit-font-smoothing:antialiased;}
+  .stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;box-sizing:border-box}
+
+  .card{
+    width:min(980px,96%); border-radius:18px; padding:28px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.14));
+    border:5px solid rgba(216,168,106,0.06);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    position:relative; overflow:hidden;
+  }
+
+  /* header */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;
+  }
+  .title{font-family:"Cinzel",serif;color:var(--rose-gold);font-size:28px;letter-spacing:1px}
+  .subtitle{font-size:13px;color:rgba(255,255,255,0.75)}
+
+  /* layout */
+  .wrap{display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:stretch}
+  @media (max-width:920px){ .wrap{grid-template-columns:1fr} }
+
+  .panel{
+    padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+  }
+
+  /* message text */
+  .message h2{margin:0 0 8px 0;font-family:"Cinzel",serif;color:var(--rose-gold);font-size:22px}
+  .message p{margin:8px 0;line-height:1.6;font-size:17px;color:var(--cream)}
+  .tunisian-note{font-size:13px;color:rgba(255,255,255,0.75);margin-top:12px;font-style:italic}
+
+  /* right visual column */
+  .visual{position:relative;padding:18px;border-radius:12px;min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+    background:
+      radial-gradient(400px 140px at 50% 10%, rgba(255,255,255,0.02), transparent 20%),
+      linear-gradient(180deg, rgba(90,15,91,0.12), rgba(139,10,43,0.12))}
+
+  /* candles */
+  .candles{position:absolute;left:18px;top:16px;display:flex;gap:12px}
+  .candle{width:28px;height:82px;background:linear-gradient(180deg,#fff,#f1e5d8);border-radius:6px;position:relative;box-shadow:0 8px 18px rgba(0,0,0,0.45);border:1px solid rgba(0,0,0,0.05)}
+  .flame{position:absolute;left:50%;transform:translateX(-50%);bottom:100%;width:8px;height:22px;border-radius:6px;background: radial-gradient(circle at 40% 30%, #fff8c8, #ffd58a 40%, #ff8a44 80%);filter:blur(0.2px);box-shadow:0 0 12px rgba(255,140,60,0.9)}
+  /* subtle flicker animation */
+  .flame{animation:flame 1.2s ease-in-out infinite}
+  @keyframes flame{
+    0%{ transform:translateX(-50%) scale(1) rotate(0deg);opacity:1 }
+    40%{ transform:translateX(-48%) scale(0.95) rotate(-2deg);opacity:0.95 }
+    80%{ transform:translateX(-52%) scale(1.02) rotate(2deg);opacity:1 }
+    100%{ transform:translateX(-50%) scale(1) rotate(0deg);opacity:1 }
+  }
+
+  /* lions (decorative) */
+  .lions{position:absolute;right:18px;top:14px;display:flex;gap:12px;opacity:0.95}
+  .lion-svg{width:54px;height:54px;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.45));transform-origin:center;animation:lion-shimmer 4s ease-in-out infinite}
+  @keyframes lion-shimmer{ 0%{transform:translateY(0)} 50%{transform:translateY(-3px) scale(1.01)} 100%{transform:translateY(0)} }
+
+  /* rose area */
+  .rose-wrap{width:300px;height:300px;display:flex;align-items:center;justify-content:center;transform-origin:center center;transition:transform 1.2s cubic-bezier(.2,.9,.2,1)}
+  .rose-wrap.scale-down{transform:scale(0.68) translateY(8px) rotate(-1deg);opacity:0.98}
+  .rose-wrap.bloom{transform:scale(1.08) translateY(-6px) rotate(0deg)}
+
+  /* nitty-gritty: make SVG rose bloom visibly */
+  #rose{width:320px;height:320px;transform-origin:center center;transition: transform 1.2s cubic-bezier(.2,.9,.2,1); transform:scale(0.78) rotate(-2deg); filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));}
+  #rose.bloom{ transform:scale(1.04) rotate(0deg); }
+
+  /* petal floating pieces */
+  .petal{position:absolute;width:18px;height:26px;border-radius:10px 10px 12px 12px;background:linear-gradient(180deg,#ffd9e1,#ff4b7a);opacity:0.95;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.45)) }
+  @keyframes petalFloat{
+    0%{ transform:translateY(0) rotate(0deg); opacity:0.95 }
+    100%{ transform:translateY(-420px) rotate(540deg) scale(0.6); opacity:0.04 }
+  }
+
+  /* signature & button */
+  .foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+  .sig{font-family:"Cinzel",serif;color:var(--rose-gold)}
+  .btn{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(216,168,106,0.12); color:var(--cream); padding:10px 14px; border-radius:10px; cursor:pointer;
+    font-weight:600; box-shadow:0 10px 30px rgba(0,0,0,0.45)
+  }
+
+  /* Arabic phrase box - hidden initially */
+  .arabic-box{margin-top:12px;padding:10px 12px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.08)); color:#ffdfe3; font-size:18px; text-align:right; direction:rtl; display:none}
+  .arabic-box.show{display:block}
+
+  /* small decoration */
+  .orn{position:absolute;left:6px;bottom:6px;opacity:0.9}
+</style>
+</head>
+<body>
+  <div class="stage">
+    <article class="card" aria-label="Valentine card for Mays from Amin">
+      <header class="head">
+        <div>
+          <div class="title">To my Princess — Mays</div>
+          <div class="subtitle">A Valentine from Amin • Tunisian warmth, Victorian heart</div>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center">
+          <!-- tiny golden flourish -->
+          <svg width="42" height="42" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f8d7a3"/><stop offset="1" stop-color="#c2882f"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="40" fill="url(#g1)" opacity="0.12"/>
+          </svg>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <!-- left: message -->
+        <section class="panel message" aria-labelledby="msgTitle">
+          <h2 id="msgTitle">My dearest Mays,</h2>
+          <p>You are a fragile flower I keep close — I treasure your beauty and your light. I want you beside me in every step and in every detail of my life. I never want to lose you. I want to share my brightest moments with you and be your comfort in the lowest. I will be by your side and I would sacrifice for you. I may not be perfect, but you complete me — and I want to complete you.</p>
+
+          <p>Happy Valentine’s Day, my princess, my rose — the person I will cherish every moment with.<br><strong>Amin</strong></p>
+
+          <div class="tunisian-note">A little Tunisian flavor: imagine jasmine-scented evenings by the medina, warm light and quiet music — I carried that into the colors and mood here.</div>
+
+          <div class="foot" style="flex-direction:column;align-items:flex-start;gap:8px">
+            <div style="display:flex;gap:12px;align-items:center">
+              <div class="sig">With all my heart — Amin ❤️</div>
+            </div>
+
+            <!-- single button only: toggles Arabic/Tunisian phrase -->
+            <div style="display:flex;gap:8px;align-items:center;width:100%;margin-top:6px">
+              <button id="arabBtn" class="btn" aria-expanded="false" aria-controls="arabBox">افتح قلبي</button>
+              <div id="arabBox" class="arabic-box" role="status" aria-live="polite">
+                <!-- hidden until toggled -->
+                عيد حب سعيد يا ميس — يا أميرتي، أمين ديما معاك
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- right: visual area -->
+        <aside class="panel visual" aria-hidden="false">
+          <!-- candles -->
+          <div class="candles" aria-hidden="true">
+            <div class="candle"><div class="flame" style="animation-duration:1.15s"></div></div>
+            <div class="candle" style="height:74px"><div class="flame" style="animation-duration:1.05s;transform-origin:center 100%"></div></div>
+            <div class="candle" style="height:92px"><div class="flame" style="animation-duration:1.28s"></div></div>
+          </div>
+
+          <!-- lions -->
+          <div class="lions" aria-hidden="true">
+            <svg class="lion-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8d7a3"/><stop offset="1" stop-color="#c2882f"/></linearGradient>
+              </defs>
+              <path d="M6 38c6-8 16-12 24-12s18 4 24 12c0 0-6-4-20-4s-20 4-28 0z" fill="url(#lg)" opacity="0.95"/>
+            </svg>
+
+            <svg class="lion-svg" viewBox="0 0 64 64" fill="none" style="transform:scaleX(-1)" aria-hidden="true">
+              <path d="M6 38c6-8 16-12 24-12s18 4 24 12c0 0-6-4-20-4s-20 4-28 0z" fill="url(#lg)" opacity="0.95"/>
+            </svg>
+          </div>
+
+          <!-- blooming rose -->
+          <div class="rose-wrap scale-down" id="roseWrap" aria-hidden="false">
+            <!-- A layered SVG rose designed to scale nicely when we add the 'bloom' class -->
+            <svg id="rose" viewBox="0 0 200 200" aria-label="Blooming rose illustration">
+              <defs>
+                <radialGradient id="rgrad" cx="30%" cy="30%">
+                  <stop offset="0%" stop-color="#ffe6ea"/>
+                  <stop offset="40%" stop-color="#ff6b88"/>
+                  <stop offset="100%" stop-color="#a00a36"/>
+                </radialGradient>
+              </defs>
+
+              <g transform="translate(100,100)">
+                <!-- outer petals -->
+                <g id="outer" transform="scale(1)">
+                  <path d="M0 -70 C 40 -90, 80 -40, 50 0 C 20 40, -20 60, 0 -70 Z" fill="url(#rgrad)" opacity="0.95"/>
+                  <path d="M0 -64 C -40 -86, -78 -36, -46 4 C -14 50, 20 46, 0 -64 Z" fill="#ff3f6f" opacity="0.92"/>
+                </g>
+
+                <!-- mid petals -->
+                <g id="mid" transform="scale(.9)">
+                  <path d="M0 -30 C 18 -54, 36 -36, 22 -6 C 8 24, -10 14, 0 -30 Z" fill="#ff728b" opacity="0.95"/>
+                  <path d="M-6 -22 C -22 -42, -42 -24, -28 -2 C -14 20, 6 8, -6 -22 Z" fill="#ff4b7a" opacity="0.94"/>
+                </g>
+
+                <!-- center -->
+                <g id="center" transform="scale(.9)">
+                  <ellipse rx="14" ry="18" fill="#ffd9df"/>
+                  <path d="M-6 -8 C 0 -22, 12 -16, 6 6 C 0 28, -12 16, -6 -8 Z" fill="#ff375f"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- small ornament -->
+          <div class="orn" aria-hidden="true">
+            <svg width="84" height="84" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" stroke="rgba(216,168,106,0.08)" stroke-width="2" fill="transparent"/>
+              <path d="M22 66 C32 74, 68 74, 78 66" stroke="#ffd9e1" stroke-width="1.6" fill="none" opacity="0.9" />
+            </svg>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </div>
+
+<script>
+  /* ---------------------------
+     Automatic animations setup
+     - Rose blooms automatically (no button)
+     - Petals float continuously (gentle)
+     - Candles flicker (CSS)
+     - One button toggles Arabic phrase only
+     --------------------------- */
+
+  // ARABIC BUTTON: toggles Arabic phrase box
+  const arabBtn = document.getElementById('arabBtn');
+  const arabBox = document.getElementById('arabBox');
+  arabBtn.addEventListener('click', () => {
+    const showing = arabBox.classList.toggle('show');
+    arabBtn.setAttribute('aria-expanded', showing ? 'true' : 'false');
+    arabBtn.textContent = showing ? 'إخفاء العبارة' : 'أظهر العبارة بالعربية';
+    // focus for accessibility
+    if (showing) arabBox.focus();
+  });
+
+  // Rose bloom: add classes that scale the wrapper and the SVG nicely.
+  // We'll do a gentle staged bloom: small -> mid -> full.
+  const roseWrap = document.getElementById('roseWrap');
+  const roseSVG = document.getElementById('rose');
+
+  // staged bloom timings (ms)
+  const stage1 = 700;   // small pause, then start blooming
+  const stage2 = 1600;  // mid bloom
+  const stage3 = 2600;  // full settle
+
+  function stagedBloom(){
+    // initial: scale-down present in markup
+    setTimeout(()=> {
+      roseWrap.classList.remove('scale-down'); // begin to grow
+      roseSVG.classList.add('bloom');
+    }, stage1);
+
+    // small additional nudge to feel organic
+    setTimeout(()=> {
+      roseWrap.classList.add('bloom');
+    }, stage2);
+
+    // final subtle settle (keep bloom class)
+    setTimeout(()=> {
+      // no-op; ensures final classes remain
+      roseWrap.classList.remove('scale-down');
+      roseWrap.classList.add('bloom');
+      roseSVG.classList.add('bloom');
+    }, stage3);
+  }
+
+  // Launch bloom once (on load)
+  window.addEventListener('load', () => {
+    stagedBloom();
+    // start petal emission once bloom begins
+    setTimeout(()=> startPetals(), 900);
+  });
+
+  /* Petals: spawn gently and continuously with variance */
+  const visual = document.querySelector('.visual');
+
+  let petalInterval = null;
+  function spawnPetal(){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    // start near rose (calculate bounds relative to visual)
+    const rect = visual.getBoundingClientRect();
+    // choose a random X near center-right area where rose sits
+    const startX = rect.width*0.45 + (Math.random()-0.5)*140; // near rose center
+    const startY = rect.height*0.55 + (Math.random()-0.5)*60;
+    p.style.left = startX + 'px';
+    p.style.top = startY + 'px';
+    // random rotation, velocity/duration
+    const dur = 5000 + Math.random()*6000; // 5s-11s
+    p.style.animation = `petalFloat ${dur}ms linear forwards`;
+    p.style.transform = `rotate(${Math.random()*360}deg)`;
+    p.style.opacity = 0.98;
+    // small horizontal offset via CSS transform animation by using keyframe on transform; but we'll set left variation
+    visual.appendChild(p);
+    // remove after animation finishes
+    setTimeout(()=> {
+      p.remove();
+    }, dur + 80);
+  }
+
+  function startPetals(){
+    // spawn a few immediately, then continuously
+    for (let i=0;i<6;i++) setTimeout(spawnPetal, i*260);
+    // then regular gentle stream
+    petalInterval = setInterval(() => {
+      // spawn 1-2 petals per interval randomly
+      spawnPetal();
+      if (Math.random() > 0.6) spawnPetal();
+    }, 800 + Math.random()*400);
+  }
+
+  // Clean up when page is hidden (optional)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && petalInterval){
+      clearInterval(petalInterval); petalInterval = null;
+    } else if (!document.hidden && !petalInterval){
+      startPetals();
+    }
+  });
+
+  /* Accessibility: allow keyboard user to toggle arabic via Enter/Space when focused */
+  arabBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      arabBtn.click();
+    }
+  });
+
+  // End of script
+</script>
+</body>
+</html>
